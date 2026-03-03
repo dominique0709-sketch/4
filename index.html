@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johanna & Paolo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== COLORES ===== */
+:root{
+--palo-rosa:#E8CFCF;
+--beige:#F5EBDD;
+--cafe-claro:#D8C3A5;
+--dorado:#C6A15B;
+--texto:#6e5c4b;
+--blanco:#ffffff;
+}
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:linear-gradient(180deg, var(--palo-rosa), var(--beige));
+color:var(--texto);
+text-align:center;
+}
+
+/* SECCIONES */
+section{
+padding:100px 20px;
+}
+
+.card{
+background:var(--blanco);
+max-width:550px;
+margin:0 auto;
+padding:60px 35px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+}
+
+h1,h2,h3{
+font-family:'Cormorant Garamond', serif;
+font-style:italic;
+font-weight:500;
+color:var(--dorado);
+margin-bottom:25px;
+}
+
+p{
+margin:18px 0;
+font-size:17px;
+}
+
+.btn{
+background:var(--dorado);
+color:white;
+padding:14px 35px;
+border:none;
+border-radius:30px;
+font-size:15px;
+letter-spacing:1px;
+cursor:pointer;
+margin-top:25px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#b88c40;
+}
+
+/* INTRO */
+#intro{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:var(--beige);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:999;
+}
+
+.heart{
+width:80px;
+animation:beat 1s infinite;
+cursor:pointer;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+/* COUNTDOWN */
+.countdown{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.count-box{
+background:var(--beige);
+padding:25px;
+border-radius:18px;
+min-width:90px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* FORM */
+input, textarea{
+width:85%;
+padding:15px;
+margin-top:15px;
+border-radius:15px;
+border:1px solid #e0d6c8;
+background:#fffdf9;
+font-size:15px;
+}
+
+/* GALERIA */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:15px;
+margin-top:25px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+}
+
+/* BOTON MUSICA */
+.music-control{
+position:fixed;
+bottom:20px;
+right:20px;
+background:var(--dorado);
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:30px;
+cursor:pointer;
+font-size:14px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bg-music" loop>
+<source src="bridal-march.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" onclick="toggleMusic()">Pausar música</button>
+
+<!-- INTRO -->
+<div id="intro">
+<img class="heart" src="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+<p style="color:var(--dorado); font-family:'Cormorant Garamond', serif; font-style:italic;">
+Pulsa
+</p>
+</div>
+
+<!-- PORTADA -->
+<section>
+<div class="card">
+<h1>Johanna & Paolo</h1>
+<h2>¡Nuestro matrimonio!</h2>
+<p>Te elijo hoy y por el resto de mi vida</p>
+</div>
+</section>
+
+<!-- COUNTDOWN -->
+<section>
+<div class="card">
+<h2>Faltan</h2>
+<div class="countdown">
+<div class="count-box"><div id="days"></div><small>Días</small></div>
+<div class="count-box"><div id="hours"></div><small>Horas</small></div>
+<div class="count-box"><div id="minutes"></div><small>Min</small></div>
+<div class="count-box"><div id="seconds"></div><small>Seg</small></div>
+</div>
+</div>
+</section>
+
+<!-- CEREMONIA -->
+<section>
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/3069/3069172.png" style="width:80px;">
+<h2>CEREMONIA</h2>
+<p>Noviembre</p>
+<p><strong>Sábado 14 - 18:00 PM</strong></p>
+<p>Parroquia San Diego de Alcalá</p>
+
+<a href="https://maps.app.goo.gl/DnjwgDuxEFrM9HLe9" target="_blank">
+<button class="btn">¿Cómo llegar?</button>
+</a>
+</div>
+</section>
+
+<!-- CELEBRACION -->
+<section>
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/2271/2271147.png" style="width:70px;">
+<h2>CELEBRACIÓN</h2>
+<p>Noviembre</p>
+<p><strong>Sábado 14 - 21:00 PM</strong></p>
+<p>Sala de eventos</p>
+</div>
+</section>
+
+<script>
+
+/* ===== INTRO + MUSICA ===== */
+var music = document.getElementById("bg-music");
+
+document.querySelector(".heart").addEventListener("click",function(){
+document.getElementById("intro").style.display="none";
+music.play();
+});
+
+/* ===== BOTON MUSICA ===== */
+function toggleMusic(){
+if(music.paused){
+music.play();
+event.target.innerText="Pausar música";
+}else{
+music.pause();
+event.target.innerText="Reproducir música";
+}
+}
+
+/* ===== COUNTDOWN ===== */
+var countDownDate = new Date("Nov 14, 2026 00:00:00").getTime();
+
+setInterval(function(){
+var now = new Date().getTime();
+var distance = countDownDate - now;
+
+document.getElementById("days").innerHTML =
+Math.floor(distance / (1000*60*60*24));
+
+document.getElementById("hours").innerHTML =
+Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+
+document.getElementById("minutes").innerHTML =
+Math.floor((distance % (1000*60*60))/(1000*60));
+
+document.getElementById("seconds").innerHTML =
+Math.floor((distance % (1000*60))/1000);
+
+},1000);
+
+</script>
+
+</body>
+</html>
